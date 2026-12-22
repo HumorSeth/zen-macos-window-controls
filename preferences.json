@@ -1,0 +1,20 @@
+[
+  {
+    "type": "checkbox",
+    "property": "macos-window-controls.always-color",
+    "label": "Always show red / yellow / green (off: glass grey, fills with colour on hover)",
+    "defaultValue": false
+  },
+  {
+    "type": "checkbox",
+    "property": "macos-window-controls.hide-glyphs",
+    "label": "Hide the hover glyphs (x / - / +)",
+    "defaultValue": false
+  },
+  {
+    "type": "checkbox",
+    "property": "macos-window-controls.default-menu-icon",
+    "label": "Keep Zen's three-dot menu icon (off: show the Zen logo, Nebula style)",
+    "defaultValue": false
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "id": "zen-macos-window-controls",
+  "name": "macOS Window Controls",
+  "description": "Nebula-style macOS traffic lights for Windows: translucent glass circles in the top-left of the title bar that fill red / yellow / green with x / - / + glyphs on hover. Also swaps the three-dot menu button for the Zen logo.",
+  "author": "HumorSeth",
+  "homepage": "https://github.com/HumorSeth/zen-macos-window-controls",
+  "readme": "https://raw.githubusercontent.com/HumorSeth/zen-macos-window-controls/main/README.md",
+  "image": "https://raw.githubusercontent.com/HumorSeth/zen-macos-window-controls/main/assets/preview.png",
+  "version": "1.2.1",
+  "createdAt": "2026-12-23",
+  "updatedAt": "2026-12-23",
+  "style": {
+    "chrome": "chrome.css",
+    "content": ""
+  },
+  "preferences": "preferences.json",
+  "tags": ["chrome", "layout", "minimal", "titlebar", "window-controls", "windows", "macos"],
+  "fork": ["zen"]
+}

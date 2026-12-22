@@ -1,0 +1,297 @@
+/* ==========================================================================
+   macOS Window Controls - Nebula-style traffic lights on the left (Windows)
+   Mod id : zen-macos-window-controls (local Sine id: zz-macos-window-controls)
+   Target : Zen Browser 1.27.1b (Windows 10/11, Firefox chrome CSS)
+   License: MIT
+   ========================================================================== */
+
+@media (-moz-platform: windows) {
+  /* ---- Tokens ---------------------------------------------------------- */
+  :root {
+    --zmwc-size: 13px;
+    --zmwc-gap: 7px;
+
+    /* glass at rest (mirrors Nebula's translucent circles) */
+    --zmwc-glass: rgb(255 255 255 / 12%);
+    --zmwc-edge: rgb(255 255 255 / 10%);
+
+    /* hover fills (same palette as Nebula's macOS buttons) */
+    --zmwc-close: #fe6254;
+    --zmwc-min: #fdc92d;
+    --zmwc-max: #28d33f;
+
+    --zmwc-glyph-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.7 1.7 6.3 6.3M6.3 1.7 1.7 6.3' fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --zmwc-glyph-min: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 4H6.5' fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --zmwc-glyph-max: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.4 4H6.6M4 1.4V6.6' fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --zmwc-glyph-restore: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.5 6.5 6.5 1.5M6.5 1.5H4.1M6.5 1.5V3.9M1.5 6.5H3.9M1.5 6.5V4.1' fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  /* Glass needs a dark tint on light toolbars so it stays visible */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --zmwc-glass: rgb(0 0 0 / 12%);
+      --zmwc-edge: rgb(0 0 0 / 9%);
+    }
+  }
+
+  /* ---- Container ------------------------------------------------------- */
+  /* Firefox sets `order: 1000` here and only flips it to -2 on macOS, so on
+     Windows Zen's DOM move alone leaves the buttons at the end of the row. */
+  :root[zen-window-buttons-reversed="true"] .titlebar-buttonbox-container {
+    order: -2 !important;
+    align-items: center !important;
+    margin-block: 0 !important;
+    padding-inline: 0 !important;
+    transition: none !important;
+  }
+
+  /* Sidebar expanded: buttons live in #zen-sidebar-top-buttons */
+  :root[zen-window-buttons-reversed="true"]
+    #zen-sidebar-top-buttons
+    > .titlebar-buttonbox-container {
+    margin-inline-start: 7px !important;
+    margin-inline-end: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Collapsed sidebar / single toolbar: buttons live at the head of #nav-bar */
+  :root[zen-window-buttons-reversed="true"]
+    #nav-bar
+    > .titlebar-buttonbox-container {
+    margin-inline-start: 5px !important;
+    margin-inline-end: 4px !important;
+    align-self: center !important;
+  }
+
+  /* Compact mode: Zia hides this box with !important on Windows, assuming the
+     Windows-styled buttons stay in #nav-bar. With reversed buttons it lives in
+     the sidebar top row, so restore it and let the traffic lights ride out
+     with the sidebar flyout. */
+  :root[zen-compact-mode="true"][zen-window-buttons-reversed="true"]
+    #zen-sidebar-top-buttons
+    > .titlebar-buttonbox-container {
+    display: flex !important;
+    width: fit-content !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    align-items: center !important;
+    overflow: visible !important;
+  }
+
+  /* ---- Button row ------------------------------------------------------ */
+  :root[zen-window-buttons-reversed="true"] .titlebar-buttonbox {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: var(--zmwc-gap) !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    scale: 1 !important;
+    transform: none !important;
+    transition: opacity 140ms ease-out !important;
+  }
+
+  /* ---- Buttons: translucent glass at rest ------------------------------ */
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-button {
+    position: relative !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    width: var(--zmwc-size) !important;
+    height: var(--zmwc-size) !important;
+    min-width: var(--zmwc-size) !important;
+    min-height: var(--zmwc-size) !important;
+    max-width: var(--zmwc-size) !important;
+    max-height: var(--zmwc-size) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background-color: var(--zmwc-glass) !important;
+    background-image: none !important;
+    box-shadow: inset 0 0 0 1px var(--zmwc-edge) !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    text-shadow: none !important;
+    scale: 1 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    content: none !important;
+    appearance: none !important;
+    transition:
+      background-color 140ms ease-out,
+      box-shadow 140ms ease-out,
+      transform 140ms ease-out !important;
+  }
+
+  /* Order: close / minimize / zoom - left to right, as on macOS */
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-close {
+    order: 1 !important;
+    --zmwc-fill: var(--zmwc-close);
+    --zmwc-glyph: var(--zmwc-glyph-close);
+  }
+
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-min {
+    order: 2 !important;
+    --zmwc-fill: var(--zmwc-min);
+    --zmwc-glyph: var(--zmwc-glyph-min);
+  }
+
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-max,
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-restore {
+    order: 3 !important;
+    --zmwc-fill: var(--zmwc-max);
+    --zmwc-glyph: var(--zmwc-glyph-max);
+  }
+
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-restore {
+    --zmwc-glyph: var(--zmwc-glyph-restore);
+  }
+
+  /* ---- Glyph layer (drawn in ::before, replaces Segoe Fluent glyphs) --- */
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-button::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    box-sizing: border-box !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background-color: transparent !important;
+    background-image: var(--zmwc-glyph, none) !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 8px 8px !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    opacity: 0 !important;
+    transition: opacity 120ms ease-out !important;
+    pointer-events: none !important;
+  }
+
+  /* Neutralize icon packs / mods that paint buttons with ::after */
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-button::after {
+    content: none !important;
+    background-image: none !important;
+    opacity: 0 !important;
+  }
+
+  /* ---- Hover: fill with colour, show the glyph ------------------------- */
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-button:hover {
+    background-color: var(--zmwc-fill, var(--zmwc-close)) !important;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 7%),
+      inset 0 1px 1px rgb(255 255 255 / 22%) !important;
+    transform: scale(1.07) !important;
+  }
+
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-button:hover::before {
+    opacity: 1 !important;
+  }
+
+  :root[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox
+    .titlebar-button:active {
+    transform: scale(0.94) !important;
+    filter: brightness(0.92) !important;
+  }
+
+  /* ---- Inactive window: the whole row dims ----------------------------- */
+  :root:-moz-window-inactive[zen-window-buttons-reversed="true"]
+    .titlebar-buttonbox {
+    opacity: 0.5 !important;
+  }
+
+  /* ---- Zen menu button: Zen logo instead of the three dots ------------ */
+  /* Same treatment Nebula gives #PanelUI-menu-button (about-logo.svg, grey,
+     slightly larger). Off to keep Zen's default menu.svg dots. */
+  @media not (-moz-pref("macos-window-controls.default-menu-icon")) {
+    :root toolbarbutton#PanelUI-menu-button {
+      list-style-image: url("chrome://branding/content/about-logo.svg") !important;
+    }
+
+    :root toolbarbutton#PanelUI-menu-button image {
+      scale: 1.7 !important;
+      filter: grayscale(1) brightness(1.6) !important;
+    }
+
+    /* Light toolbars: brighten would wash the logo out, darken it instead */
+    @media (prefers-color-scheme: light) {
+      :root toolbarbutton#PanelUI-menu-button image {
+        filter: grayscale(1) brightness(0.45) !important;
+      }
+    }
+  }
+
+  /* ---- Preferences (declared in preferences.json) ---------------------- */
+  /* 1. Always show red / yellow / green instead of glass at rest */
+  @media (-moz-pref("macos-window-controls.always-color")) {
+    :root[zen-window-buttons-reversed="true"]
+      .titlebar-buttonbox
+      .titlebar-close:not(:hover) {
+      background-color: var(--zmwc-close) !important;
+      box-shadow:
+        inset 0 0 0 1px rgb(0 0 0 / 7%),
+        inset 0 1px 1px rgb(255 255 255 / 22%) !important;
+    }
+
+    :root[zen-window-buttons-reversed="true"]
+      .titlebar-buttonbox
+      .titlebar-min:not(:hover) {
+      background-color: var(--zmwc-min) !important;
+      box-shadow:
+        inset 0 0 0 1px rgb(0 0 0 / 7%),
+        inset 0 1px 1px rgb(255 255 255 / 22%) !important;
+    }
+
+    :root[zen-window-buttons-reversed="true"]
+      .titlebar-buttonbox
+      .titlebar-max:not(:hover),
+    :root[zen-window-buttons-reversed="true"]
+      .titlebar-buttonbox
+      .titlebar-restore:not(:hover) {
+      background-color: var(--zmwc-max) !important;
+      box-shadow:
+        inset 0 0 0 1px rgb(0 0 0 / 7%),
+        inset 0 1px 1px rgb(255 255 255 / 22%) !important;
+    }
+  }
+
+  /* 2. Hide the hover glyphs (x / - / +) */
+  @media (-moz-pref("macos-window-controls.hide-glyphs")) {
+    :root[zen-window-buttons-reversed="true"]
+      .titlebar-buttonbox
+      .titlebar-button::before {
+      display: none !important;
+    }
+  }
+}
