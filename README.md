@@ -24,11 +24,13 @@ Full URL: <https://github.com/HumorSeth/zen-macos-window-controls>
 - 13 px dots with a 7 px gap; colored with glyphs on hover, slight press scale, and the whole row dims to 50% when the window is unfocused
 - Replaces the ⋯ menu button with the Zen ring logo (Nebula-style: `about-logo.svg`, grayscale, scaled 1.7×; automatically darkened on light themes)
 - Works on both dark and light themes
-- Four toggles in the mods settings panel
+- Five toggles in the mods settings panel
 - Pure CSS, no scripts; its selector priority beats the window-button rules in Nebula and Zia, so they can coexist
 - Supports expanded / collapsed sidebar and the single-toolbar layout
 - Compact mode compatible: when the sidebar pops out, the three dots appear at the top of the sidebar (and stay visible even with Zia enabled)
 - Restores Zen's original page frame when Zia is installed: real gap from `zen.theme.content-element-separation`, `--zen-big-shadow` and native radius instead of Zia's 6px rounded card with its 0.5px outline. On by default; check `Keep Zia's rounded page card` to get Zia's card back
+- Nebula-style workspace dock: a flat translucent pill with the active space's icon, a soft dot for every other space, and Nebula's hover magnification. On by default; check `Keep the theme's own space switcher` to opt out
+- No white page-loading placeholder: Zia's pure-white `--zia-page-loading-bg` is replaced with Zen's transparent browser, so loading a page never flashes a white card
 
 ## Installation
 
@@ -51,7 +53,7 @@ Full URL: <https://github.com/HumorSeth/zen-macos-window-controls>
 ### 3. Verify it works
 
 - Three frosted-gray dots appear at the far left of the titlebar; hovering fills them red / yellow / green and shows × / − / ＋.
-- The **macOS Window Controls** entry and its three toggles appear in the Mods panel.
+- The **macOS Window Controls** entry and its five toggles appear in the Mods panel.
 - If the buttons are still on the right: make sure the preference in step 1 is `true`, Zen has been restarted, and the sidebar is not set to expand on the right.
 
 ### Manual install (without the Sine page)

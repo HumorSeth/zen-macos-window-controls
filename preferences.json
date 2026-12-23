@@ -22,5 +22,11 @@
     "property": "macos-window-controls.keep-zia-page-card",
     "label": "Keep Zia's rounded page card (off: restore Zen's original page frame with big shadow and real gap)",
     "defaultValue": false
+  },
+  {
+    "type": "checkbox",
+    "property": "macos-window-controls.keep-theme-space-switcher",
+    "label": "Keep the theme's own space switcher (off: Nebula-style workspace dock)",
+    "defaultValue": false
   }
 ]

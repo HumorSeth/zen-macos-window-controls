@@ -376,4 +376,166 @@
       }
     }
   }
+
+  /* ---- Workspace dock (Nebula-style) ------------------------------------- */
+  /* Mirrors Nebula's nebula/modules/workspace-buttons.css "with background"
+     dock (nebula-workspace-style 2): a flat translucent pill, the active
+     space's real icon, and a soft dot for every other space that clears on
+     hover. Uses Nebula's own tokens and interaction values, so it matches the
+     installed theme even when Nebula itself is not enabled. The doubled id
+     raises specificity above Zia's / Zen's own user-origin rules, keeping one
+     predictable dot instead of a mix of Zia's 4px dot, Zen's icon-overflow
+     dot and Nebula's text bullet. Check "Keep the theme's own space switcher"
+     to opt out. */
+  @media not -moz-pref("macos-window-controls.keep-theme-space-switcher") {
+    /* Placement: the dock keeps its slot in #zen-sidebar-foot-buttons,
+       between the library and create buttons, and owns its stacking
+       context so hover scaling is not clipped. */
+    #zen-workspaces-button#zen-workspaces-button {
+      position: relative !important;
+      z-index: 1 !important;
+      overflow: visible !important;
+      container-type: initial !important;
+      width: auto !important;
+      height: 30px !important;
+      padding: 3px !important;
+      gap: 0 !important;
+      align-items: center !important;
+      background-color: var(--nebula-color-min, light-dark(rgb(255 255 255 / 10%), rgb(0 0 0 / 20%))) !important;
+      border-radius: calc(var(--nebula-border-radius, 14px) - 2px) !important;
+      box-shadow: 0 2px 12px rgb(0 0 0 / 0%) !important;
+      transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    #zen-workspaces-button#zen-workspaces-button:hover {
+      background-color: var(--nebula-color-hover, light-dark(rgb(255 255 255 / 18%), rgb(0 0 0 / 30%))) !important;
+      box-shadow: 0 2px 12px var(--nebula-color-shadow, rgb(0 0 0 / 25%)) !important;
+    }
+
+    /* Buttons: Nebula's magnification dock, evenly spaced, no capsule */
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton.subviewbutton {
+      position: relative !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      min-width: 28px !important;
+      width: 28px !important;
+      max-width: 28px !important;
+      height: 40px !important;
+      border-radius: calc(var(--nebula-border-radius, 14px) - 4.5px) !important;
+      font-size: 1.25em !important;
+      opacity: 0.9 !important;
+      filter: grayscale(var(--nebula-workspace-grayscale, 100%)) !important;
+      transform: scale(1) !important;
+      transform-origin: bottom center !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      animation: none !important;
+      --toolbarbutton-hover-background: unset !important;
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+        filter 0.35s ease,
+        opacity 0.3s ease-out,
+        background-color 0.2s ease !important;
+    }
+
+    /* One soft dot per inactive space; Zia's / Zen's own dot is suppressed */
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton.subviewbutton::before {
+      content: "" !important;
+      position: absolute !important;
+      top: 50% !important;
+      left: 50% !important;
+      width: 6px !important;
+      height: 6px !important;
+      border-radius: 99px !important;
+      background-color: light-dark(white, rgb(255 255 255 / 35%)) !important;
+      translate: -50% -50% !important;
+      opacity: 1 !important;
+      pointer-events: none !important;
+      transition: opacity 0.3s ease !important;
+    }
+
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton.subviewbutton::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton:hover::before,
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton[active]::before {
+      opacity: 0 !important;
+    }
+
+    /* Real icon: the open space and the one being pointed at; hidden elsewhere */
+    #zen-workspaces-button#zen-workspaces-button .zen-workspace-icon.zen-workspace-icon {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      transition: opacity 0.15s ease, transform 0.15s ease !important;
+    }
+
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton[active] .zen-workspace-icon,
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton:hover .zen-workspace-icon {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* A space with no icon keeps the same dot, never an empty slot */
+    #zen-workspaces-button#zen-workspaces-button .zen-workspace-icon.zen-workspace-icon[no-icon="true"] {
+      display: none !important;
+    }
+
+    /* Interaction: hover lift, neighbour lift and press feedback */
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton.subviewbutton:hover {
+      transform: scale(1.4) !important;
+      opacity: 1 !important;
+      filter: grayscale(0%) !important;
+      z-index: 3 !important;
+      background-color: transparent !important;
+    }
+
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton:active {
+      transform: scale(1) !important;
+      filter: grayscale(var(--nebula-workspace-grayscale, 100%)) !important;
+    }
+
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton.subviewbutton:hover + .subviewbutton:not([active]),
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton:has(+ .subviewbutton:hover):not([active]) {
+      transform: scale(1.15) !important;
+      opacity: 0.9 !important;
+      z-index: 2 !important;
+    }
+
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton.subviewbutton:hover + .subviewbutton + .subviewbutton:not([active]),
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton:has(+ .subviewbutton + .subviewbutton:hover):not([active]) {
+      transform: scale(1) !important;
+      opacity: 0.85 !important;
+      z-index: 1 !important;
+    }
+
+    /* Space switching: selected space keeps its icon at full strength,
+       Nebula's flat dock has no capsule behind it */
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton.subviewbutton[active] {
+      background-color: transparent !important;
+      box-shadow: none !important;
+      overflow: unset !important;
+      animation: none !important;
+      opacity: 1 !important;
+      filter: grayscale(0%) !important;
+    }
+
+    #zen-workspaces-button#zen-workspaces-button .subviewbutton[active]:hover {
+      transform: scale(1.2) !important;
+      z-index: 2 !important;
+    }
+  }
+
+  /* ---- No white page-loading placeholder -------------------------------- */
+  /* Zia paints --zia-page-loading-bg (pure white under [zia-light]) on a
+     content browser until the site draws its first frame. Zen's own default
+     is a transparent browser over the theme gradient; use that instead so
+     loading a page never flashes a white card. Only this one property is
+     touched: no opaque colour, and transparent (empty-tab) browsers are
+     left to the block above. */
+  :root:root #tabbrowser-tabpanels#tabbrowser-tabpanels browser[type="content"]:not([transparent="true"]) {
+    background: transparent !important;
+  }
 }
