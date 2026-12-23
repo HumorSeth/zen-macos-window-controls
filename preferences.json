@@ -16,5 +16,11 @@
     "property": "macos-window-controls.default-menu-icon",
     "label": "Keep Zen's three-dot menu icon (off: show the Zen logo, Nebula style)",
     "defaultValue": false
+  },
+  {
+    "type": "checkbox",
+    "property": "macos-window-controls.zia-page-card",
+    "label": "Use Zia's rounded page card (off: Zen's original page frame with big shadow and real gap)",
+    "defaultValue": false
   }
 ]

@@ -28,6 +28,7 @@ Full URL: <https://github.com/HumorSeth/zen-macos-window-controls>
 - Pure CSS, no scripts; its selector priority beats the window-button rules in Nebula and Zia, so they can coexist
 - Supports expanded / collapsed sidebar and the single-toolbar layout
 - Compact mode compatible: when the sidebar pops out, the three dots appear at the top of the sidebar (and stay visible even with Zia enabled)
+- Original Zen page frame: when Zia is installed, restores Zen's native webpage card (gap from `zen.theme.content-element-separation`, `--zen-big-shadow`, native corner radius, and the light-dark wash on empty tabs) instead of Zia's rounded 6px card with the thin outline; toggleable in the settings panel
 
 ## Installation
 
@@ -64,6 +65,7 @@ Copy `chrome.css` to `%APPDATA%\zen\Profiles\<profile>\chrome\sine-mods\<any-mod
 | `macos-window-controls.always-color` | `false` | Show red/yellow/green even at rest (default: frosted gray, colored on hover) |
 | `macos-window-controls.hide-glyphs` | `false` | Hide the × / − / ＋ glyphs on hover |
 | `macos-window-controls.default-menu-icon` | `false` | Keep the default ⋯ menu icon (default: show the Zen ring logo) |
+| `macos-window-controls.zia-page-card` | `false` | Keep Zia's rounded page card + 6px gap (default off: restore Zen's original page frame with big shadow, native radius and `zen.theme.content-element-separation` gap) |
 
 ## Known Limitations
 
@@ -79,7 +81,7 @@ Copy `chrome.css` to `%APPDATA%\zen\Profiles\<profile>\chrome\sine-mods\<any-mod
 ```
 theme.json          Mod manifest (read by Sine)
 chrome.css          All styles
-preferences.json    Settings panel entries (3 toggles)
+preferences.json    Settings panel entries (4 toggles)
 assets/preview.png  Preview image
 LICENSE             MIT
 ```
