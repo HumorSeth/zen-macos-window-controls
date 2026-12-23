@@ -28,7 +28,7 @@ Full URL: <https://github.com/HumorSeth/zen-macos-window-controls>
 - Pure CSS, no scripts; its selector priority beats the window-button rules in Nebula and Zia, so they can coexist
 - Supports expanded / collapsed sidebar and the single-toolbar layout
 - Compact mode compatible: when the sidebar pops out, the three dots appear at the top of the sidebar (and stay visible even with Zia enabled)
-- Optional: restore Zen's original page frame when Zia is installed (gap from `zen.theme.content-element-separation`, `--zen-big-shadow`, native corner radius instead of Zia's 6px card and thin outline). Off by default while it is being stabilised; turn on `Restore Zen's original page frame` in the settings panel to try it
+- Restores Zen's original page frame when Zia is installed: real gap from `zen.theme.content-element-separation`, `--zen-big-shadow` and native radius instead of Zia's 6px rounded card with its 0.5px outline. On by default; check `Keep Zia's rounded page card` to get Zia's card back
 
 ## Installation
 
@@ -65,7 +65,7 @@ Copy `chrome.css` to `%APPDATA%\zen\Profiles\<profile>\chrome\sine-mods\<any-mod
 | `macos-window-controls.always-color` | `false` | Show red/yellow/green even at rest (default: frosted gray, colored on hover) |
 | `macos-window-controls.hide-glyphs` | `false` | Hide the × / − / ＋ glyphs on hover |
 | `macos-window-controls.default-menu-icon` | `false` | Keep the default ⋯ menu icon (default: show the Zen ring logo) |
-| `macos-window-controls.original-page-frame` | `false` | Opt-in: restore Zen's original page frame (big shadow, native radius, `zen.theme.content-element-separation` gap) instead of Zia's rounded card. Off by default; may clash with Zia's glass look |
+| `macos-window-controls.keep-zia-page-card` | `false` | Off by default: the mod restores Zen's original page frame (big shadow, native radius, `zen.theme.content-element-separation` gap). Turn on to keep Zia's rounded 6px card with its thin outline |
 
 ## Known Limitations
 

@@ -19,8 +19,8 @@
   },
   {
     "type": "checkbox",
-    "property": "macos-window-controls.original-page-frame",
-    "label": "Restore Zen's original page frame (opt-in: undo Zia's 6px card gap, outline and small radius)",
+    "property": "macos-window-controls.keep-zia-page-card",
+    "label": "Keep Zia's rounded page card (off: restore Zen's original page frame with big shadow and real gap)",
     "defaultValue": false
   }
 ]

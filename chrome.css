@@ -295,14 +295,15 @@
     }
   }
 
-  /* ---- Zen's original page frame (opt-in) ------------------------------ */
+  /* ---- Zen's original page frame (on unless you opt back into Zia's) --- */
   /* Zia draws the page as its own rounded card: a 6px gap, a 0.5px outline
-     from --zia-card-shadow, no Zen big shadow and clipped corners. This
-     opt-in block (pref default off) puts Zen's native frame back: gap from
-     --zen-element-separation, --zen-big-shadow and native radius.
+     from --zia-card-shadow, no Zen big shadow and clipped corners. This block
+     puts Zen's native frame back: gap from --zen-element-separation,
+     --zen-big-shadow and native radius. Active by default; checking "Keep
+     Zia's rounded page card" sets the pref to true and turns this block off.
      Only the properties Zia sets on the page frame are overridden, nothing
      on the toolbar, sidebar or window background is touched. */
-  @media -moz-pref("macos-window-controls.original-page-frame") {
+  @media not -moz-pref("macos-window-controls.keep-zia-page-card") {
     @media not -moz-pref("zia.page.edge-to-edge") {
       :root:not([zen-little-window="true"]):not([inDOMFullscreen="true"]):not([popup-window]):not([zia-page-fullscreen]):not([zia-split="true"]):not(#zia-none) {
         & #zen-appcontent-wrapper {
@@ -315,12 +316,10 @@
         }
 
         & #zen-tabbox-wrapper {
-          margin: var(--zen-element-separation) !important;
-          margin-top: 0 !important;
-        }
-
-        &:not([zen-right-side="true"]) #zen-tabbox-wrapper {
-          margin-left: 0 !important;
+          /* Keep Zen's separation on all four sides so the blank page sits
+             inside the frame instead of overlapping the top toolbar strip
+             and the sidebar border. */
+          margin: var(--zen-element-separation, 8px) !important;
         }
 
         &[zen-right-side="true"] #zen-tabbox-wrapper {
@@ -338,14 +337,41 @@
           box-shadow: var(--zen-big-shadow) !important;
           border-radius: calc(var(--zen-native-inner-radius) / var(--zen-squircle-value)) !important;
         }
+
+        /* Zen's plain blank page: only on a real empty tab. Zia forces the
+           see-through page to transparent and paints the navbar in its own
+           site colour, so Zia's glass shows through. Zen's own wash is a
+           translucent white over the window gradient; restoring it here
+           leaves normal, already drawn pages completely alone. The frame
+           above keeps the page inside Zen's own separation and radius. */
+        &[zen-has-empty-tab="true"] {
+          & #zen-appcontent-navbar-wrapper {
+            background-color: transparent !important;
+            border-bottom: none !important;
+            border-radius: 0 !important;
+          }
+
+          & #zen-tabbox-wrapper #tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer:not(.zen-glance-overlay) {
+            --zen-transparent-browser-background: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1)) !important;
+          }
+
+          & #tabbrowser-tabpanels browser[type="content"][transparent="true"] {
+            background: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1)) !important;
+          }
+        }
+
+        /* Zia trims the bottom corners to its own radius with clip-path */
+        & #tabbrowser-tabpanels :is(.browserSidebarContainer, .browserStack, browser) {
+          clip-path: none !important;
+        }
       }
 
       /* Compact mode hides the sidebar: Zen keeps the gap on both sides */
       @media -moz-pref("zen.view.compact.hide-tabbar") or -moz-pref("zen.view.use-single-toolbar") {
         :root[zen-compact-mode="true"]:not([zen-little-window="true"]):not([inDOMFullscreen="true"]):not([popup-window]):not([zia-page-fullscreen]):not([zia-split="true"]):not(#zia-none)
           #zen-tabbox-wrapper {
-          margin-left: var(--zen-element-separation) !important;
-          margin-right: var(--zen-element-separation) !important;
+          margin-left: var(--zen-element-separation, 8px) !important;
+          margin-right: var(--zen-element-separation, 8px) !important;
         }
       }
     }
